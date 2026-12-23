@@ -7,8 +7,8 @@ WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     UPTIME_KUMA_URLS= \
-    UPTIME_KUMA_BASE_URL=https://whimsical-sopapillas-78abba.netlify.app \
-    PAGE_ID=demo \
+    UPTIME_KUMA_BASE_URL=https://alice39s.github.io/kuma-mieru-mock \
+    PAGE_ID=default,infra \
     KUMA_MIERU_EDIT_THIS_PAGE=false \
     KUMA_MIERU_SHOW_STAR_BUTTON=true \
     KUMA_MIERU_TITLE="Uptime Kuma" \
@@ -19,6 +19,7 @@ ENV NODE_ENV=production \
 COPY package.json bun.lock ./
 COPY apps/web/package.json ./apps/web/
 COPY apps/docs/package.json ./apps/docs/
+COPY packages/core/package.json ./packages/core/
 COPY packages/theme/package.json ./packages/theme/
 COPY packages/tsconfig/package.json ./packages/tsconfig/
 
@@ -26,7 +27,8 @@ RUN bun install --frozen-lockfile --filter @kuma-mieru/web
 
 COPY . .
 
-RUN bun run --cwd apps/web build && \
+RUN bun run --cwd packages/core build && \
+    bun run --cwd apps/web build && \
     mkdir -p apps/web/dist-runtime && \
     bun build --target=bun --minify apps/web/scripts/generate-config.ts --outfile apps/web/dist-runtime/generate-config.mjs && \
     bun build --target=bun --minify apps/web/scripts/generate-image-domains.ts --outfile apps/web/dist-runtime/generate-image-domains.mjs && \
@@ -45,8 +47,8 @@ ARG HOSTNAME="0.0.0.0"
 ARG NODE_ENV=production
 ARG NEXT_TELEMETRY_DISABLED=1
 ARG UPTIME_KUMA_URLS=
-ARG UPTIME_KUMA_BASE_URL=https://whimsical-sopapillas-78abba.netlify.app
-ARG PAGE_ID=demo
+ARG UPTIME_KUMA_BASE_URL=https://alice39s.github.io/kuma-mieru-mock
+ARG PAGE_ID=default,infra
 ARG KUMA_MIERU_EDIT_THIS_PAGE=false
 ARG KUMA_MIERU_SHOW_STAR_BUTTON=true
 ARG KUMA_MIERU_TITLE="Uptime Kuma"

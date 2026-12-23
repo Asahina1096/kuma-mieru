@@ -2,22 +2,25 @@
   "$schema": "https://turborepo.dev/schema.json",
   "tasks": {
     "typegen": {
-      "outputs": [".source/**"]
+      "outputs": [".next/types/**", "next-env.d.ts"]
     },
     "build": {
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", ".env*"]
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": ["dist/**"]
     },
     "dev": {
       "cache": false,
       "persistent": true
     },
     "lint": {
-      "dependsOn": ["typegen"]
+      "dependsOn": ["^build", "typegen"]
     },
     "lint:fix": {
       "cache": false
     },
-    "test": {}
+    "test": {
+      "dependsOn": ["^build"]
+    }
   }
 }
